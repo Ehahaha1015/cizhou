@@ -1,0 +1,97 @@
+# direction	term	definition	example
+en-zh	socket	套接字，进程发送或接收网络数据的通信端点。	The client opens a socket.
+en-en	socket	An endpoint used by a program for network communication.	The client opens a socket.
+zh-en	套接字	socket	The client opens a socket.
+zh-zh	套接字	进程发送或接收网络数据的通信端点。	本项目用「套接字」说明操作系统或数据库相关概念。
+en-zh	thread	线程，进程内可独立调度的执行流。	A thread handles each accepted connection.
+en-en	thread	A schedulable path of execution within a process.	A thread handles each accepted connection.
+zh-en	线程	thread	A thread handles each accepted connection.
+zh-zh	线程	进程内可独立调度的执行流。	本项目用「线程」说明操作系统或数据库相关概念。
+en-zh	process	进程，运行中的程序及其资源的实例。	The server runs in a separate process.
+en-en	process	A running instance of a program together with its resources.	The server runs in a separate process.
+zh-en	进程	process	The server runs in a separate process.
+zh-zh	进程	运行中的程序及其资源的实例。	本项目用「进程」说明操作系统或数据库相关概念。
+en-zh	protocol	协议，通信双方共同遵守的格式和规则。	The protocol uses UTF-8 text.
+en-en	protocol	A set of rules for exchanging information.	The protocol uses UTF-8 text.
+zh-en	协议	protocol	The protocol uses UTF-8 text.
+zh-zh	协议	通信双方共同遵守的格式和规则。	本项目用「协议」说明操作系统或数据库相关概念。
+en-zh	transaction	事务，将一批相关操作作为一个整体执行。	The lookup and history insert share a transaction.
+en-en	transaction	A group of operations committed or rolled back together.	The lookup and history insert share a transaction.
+zh-en	事务	transaction	The lookup and history insert share a transaction.
+zh-zh	事务	将一批相关操作作为一个整体执行。	本项目用「事务」说明操作系统或数据库相关概念。
+en-zh	database	数据库，以一定结构保存并支持检索的数据集合。	The server opens the database at startup.
+en-en	database	An organized collection of data that can be queried.	The server opens the database at startup.
+zh-en	数据库	database	The server opens the database at startup.
+zh-zh	数据库	以一定结构保存并支持检索的数据集合。	本项目用「数据库」说明操作系统或数据库相关概念。
+en-zh	buffer	缓冲区，用于暂存输入或输出字节的内存区域。	The receive buffer retains unprocessed bytes.
+en-en	buffer	A memory area that temporarily holds data.	The receive buffer retains unprocessed bytes.
+zh-en	缓冲区	buffer	The receive buffer retains unprocessed bytes.
+zh-zh	缓冲区	用于暂存输入或输出字节的内存区域。	本项目用「缓冲区」说明操作系统或数据库相关概念。
+en-zh	file descriptor	文件描述符，进程用来引用已打开对象的整数编号。	The client uses file descriptor 3.
+en-en	file descriptor	A small integer that refers to an open file or another I/O object.	The client uses file descriptor 3.
+zh-en	文件描述符	file descriptor	The client uses file descriptor 3.
+zh-zh	文件描述符	进程用来引用已打开对象的整数编号。	本项目用「文件描述符」说明操作系统或数据库相关概念。
+en-zh	mutex	互斥锁，用于序列化对共享状态的访问。	A mutex protects the connection slots.
+en-en	mutex	A synchronization primitive that allows one owner at a time.	A mutex protects the connection slots.
+zh-en	互斥锁	mutex	A mutex protects the connection slots.
+zh-zh	互斥锁	用于序列化对共享状态的访问。	本项目用「互斥锁」说明操作系统或数据库相关概念。
+en-zh	condition variable	条件变量，线程等待某个共享状态改变的同步对象。	A condition variable wakes the main thread.
+en-en	condition variable	A synchronization object used to wait for a condition to change.	A condition variable wakes the main thread.
+zh-en	条件变量	condition variable	A condition variable wakes the main thread.
+zh-zh	条件变量	线程等待某个共享状态改变的同步对象。	本项目用「条件变量」说明操作系统或数据库相关概念。
+en-zh	server	服务器，接收连接并提供查询和写入服务的程序。	The server listens on a loopback address.
+en-en	server	A program that responds to requests from clients.	The server listens on a loopback address.
+zh-en	服务器	server	The server listens on a loopback address.
+zh-zh	服务器	接收连接并提供查询和写入服务的程序。	本项目用「服务器」说明操作系统或数据库相关概念。
+en-zh	client	客户端，主动发起连接并使用服务器服务的程序。	The client prints matching entries.
+en-en	client	A program that connects to and requests services from a server.	The client prints matching entries.
+zh-en	客户端	client	The client prints matching entries.
+zh-zh	客户端	主动发起连接并使用服务器服务的程序。	本项目用「客户端」说明操作系统或数据库相关概念。
+en-zh	index	索引，用于加快数据查找的辅助结构。	An index supports recent history queries.
+en-en	index	A data structure that speeds up retrieval.	An index supports recent history queries.
+zh-en	索引	index	An index supports recent history queries.
+zh-zh	索引	用于加快数据查找的辅助结构。	本项目用「索引」说明操作系统或数据库相关概念。
+en-zh	rollback	回滚，放弃事务中尚未提交的变更。	A failed insert triggers a rollback.
+en-en	rollback	The action of undoing changes made by an uncommitted transaction.	A failed insert triggers a rollback.
+zh-en	回滚	rollback	A failed insert triggers a rollback.
+zh-zh	回滚	放弃事务中尚未提交的变更。	本项目用「回滚」说明操作系统或数据库相关概念。
+en-zh	concurrency	并发，多个任务在一段时间内都能取得进展。	The capacity test checks concurrency.
+en-en	concurrency	The ability of several tasks to make progress during overlapping periods.	The capacity test checks concurrency.
+zh-en	并发	concurrency	The capacity test checks concurrency.
+zh-zh	并发	多个任务在一段时间内都能取得进展。	本项目用「并发」说明操作系统或数据库相关概念。
+en-zh	connection	连接，通信双方之间建立的会话通道。	The connection closes when the client exits.
+en-en	connection	An established channel between two communicating endpoints.	The connection closes when the client exits.
+zh-en	连接	connection	The connection closes when the client exits.
+zh-zh	连接	通信双方之间建立的会话通道。	本项目用「连接」说明操作系统或数据库相关概念。
+en-zh	commit	提交，将事务中的变更作为一个整体生效。	The server sends the result after commit.
+en-en	commit	To make the changes of a transaction effective.	The server sends the result after commit.
+zh-en	提交	commit	The server sends the result after commit.
+zh-zh	提交	将事务中的变更作为一个整体生效。	本项目用「提交」说明操作系统或数据库相关概念。
+en-zh	framing	消息分帧，在字节流中确定应用消息边界。	A line feed marks the frame boundary.
+en-en	framing	The process of identifying message boundaries in a stream.	A line feed marks the frame boundary.
+zh-en	消息分帧	framing	A line feed marks the frame boundary.
+zh-zh	消息分帧	在字节流中确定应用消息边界。	本项目用「消息分帧」说明操作系统或数据库相关概念。
+en-zh	prefix	前缀，字符串开头的一段字符。	A prefix search can suggest longer terms.
+en-en	prefix	A sequence at the beginning of a word or string.	A prefix search can suggest longer terms.
+zh-en	前缀	prefix	A prefix search can suggest longer terms.
+zh-zh	前缀	字符串开头的一段字符。	本项目用「前缀」说明操作系统或数据库相关概念。
+en-zh	signal	信号，操作系统通知进程或线程发生事件的机制。	A termination signal stops the server.
+en-en	signal	An operating system notification of an event.	A termination signal stops the server.
+zh-en	信号	signal	A termination signal stops the server.
+zh-zh	信号	操作系统通知进程或线程发生事件的机制。	本项目用「信号」说明操作系统或数据库相关概念。
+en-zh	timeout	超时，操作在允许的等待时间内没有完成。	The timeout releases an idle session.
+en-en	timeout	An event that occurs when an operation exceeds its allowed waiting time.	The timeout releases an idle session.
+zh-en	超时	timeout	The timeout releases an idle session.
+zh-zh	超时	操作在允许的等待时间内没有完成。	本项目用「超时」说明操作系统或数据库相关概念。
+en-zh	loopback	回环，流量在本机网络栈内传递的路径。	The service binds to loopback.
+en-en	loopback	A local network route that returns traffic to the same host.	The service binds to loopback.
+zh-en	回环	loopback	The service binds to loopback.
+zh-zh	回环	流量在本机网络栈内传递的路径。	本项目用「回环」说明操作系统或数据库相关概念。
+en-zh	shell	命令解释器，读取命令并调用程序的用户界面。	The shell client works in a terminal.
+en-en	shell	A user interface that interprets commands and launches programs.	The shell client works in a terminal.
+zh-en	命令解释器	shell	The shell client works in a terminal.
+zh-zh	命令解释器	读取命令并调用程序的用户界面。	本项目用「命令解释器」说明操作系统或数据库相关概念。
+en-zh	history	历史记录，按时间保存的操作信息。	Lookup outcomes appear in the history.
+en-en	history	A record of previous events or actions.	Lookup outcomes appear in the history.
+zh-en	历史记录	history	Lookup outcomes appear in the history.
+zh-zh	历史记录	按时间保存的操作信息。	本项目用「历史记录」说明操作系统或数据库相关概念。

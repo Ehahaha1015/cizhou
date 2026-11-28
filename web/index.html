@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f2">
+  <title>词舟 Lingo · 翻译工作台</title>
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="stylesheet" href="/site.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳至工作区</a>
+  <header class="topbar">
+    <div class="top-inner">
+      <a class="brand" href="#translate" aria-label="词舟首页">
+        <span class="brand-mark" aria-hidden="true"><i></i><b></b></span>
+        <span>词舟 <small>LINGO</small></span>
+      </a>
+      <nav aria-label="工作台导航">
+        <a href="#translate" data-tab="translate" aria-current="page">文本翻译</a>
+        <a href="#dictionary" data-tab="dictionary">词典查询</a>
+        <a href="#history" data-tab="history">查询历史</a>
+      </nav>
+      <button class="status" type="button" id="connection" title="检查本地服务" aria-live="polite"><i></i><span>正在连接</span></button>
+    </div>
+  </header>
+
+  <main id="main" class="main" tabindex="-1">
+    <section id="translate-view" data-page="translate" class="page" aria-labelledby="translate-title">
+      <header class="page-heading">
+        <div><h1 id="translate-title">文本翻译</h1><p>粘贴原文或上传 PDF、Word 文档，自动识别源语言。</p></div>
+        <button class="model" id="model" type="button"><span aria-hidden="true">✦</span> DeepSeek <span id="model-state">检测中</span></button>
+      </header>
+      <form class="workbench" id="translate-form">
+        <div class="language-bar">
+          <div class="lang-field"><label for="source-lang">源语言</label><div class="select-wrap"><select id="source-lang"></select></div></div>
+          <button type="button" class="swap" id="swap" aria-label="交换源语言与目标语言" title="交换语言" disabled>⇄</button>
+          <div class="lang-field target-field"><label for="target-lang">目标语言</label><div class="select-wrap"><select id="target-lang"></select></div></div>
+        </div>
+        <div class="custom-languages" id="custom-languages" hidden>
+          <label id="custom-source-wrap" hidden>自定义源语言<input id="custom-source" maxlength="32" placeholder="如 粤语"></label>
+          <label id="custom-target-wrap" hidden>自定义目标语言<input id="custom-target" maxlength="32" placeholder="如 巴西葡萄牙语"></label>
+        </div>
+        <div class="document-strip" id="document-strip" hidden>
+          <span class="icon icon-file" aria-hidden="true"></span>
+          <div><strong id="document-name"></strong><p id="document-details" role="status"></p></div>
+        </div>
+        <div class="panes">
+          <section class="pane source-pane">
+            <div class="pane-head"><label for="original">原文</label><button type="button" class="icon-button" id="clear" title="清空原文" aria-label="清空原文" disabled>×</button></div>
+            <textarea id="original" placeholder="输入或粘贴要翻译的文本…" spellcheck="false"></textarea>
+            <div class="pane-foot">
+              <button type="button" class="plain-button" id="upload" title="PDF、DOC、DOCX 最大 20 MB，也可以导入 TXT"><span class="icon icon-file" aria-hidden="true"></span>上传文档</button>
+              <input id="file" type="file" accept=".pdf,.doc,.docx,.txt,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" hidden>
+              <span class="counter" id="counter" title="按 UTF-8 字节计数">0 / 5,700 B</span>
+            </div>
+          </section>
+          <section class="pane result-pane" aria-label="译文">
+            <div class="pane-head"><span>译文</span><button type="button" class="plain-button" id="copy" disabled><span class="icon icon-copy" aria-hidden="true"></span>复制</button></div>
+            <div class="result-body" id="result-body" aria-live="polite"><div class="empty-translation" id="result-empty"><span aria-hidden="true">✧</span><p>译文将在这里显示</p></div><div class="translation" id="translation" tabindex="0" hidden></div></div>
+            <div class="pane-foot"><span id="result-language" class="result-language"></span><div class="result-actions"><button class="plain-button" type="button" id="save" disabled><span aria-hidden="true">↓</span><span id="save-label">下载译文</span></button><button class="plain-button" type="button" id="save-word" hidden>下载 Word</button></div></div>
+          </section>
+        </div>
+        <div class="action-bar">
+          <div class="shortcut"><kbd>Ctrl</kbd> <kbd>↵</kbd><span>快速翻译</span></div>
+          <p id="translate-message" class="feedback" role="status"></p>
+          <div class="submit-actions"><button class="secondary" type="button" id="cancel" hidden>停止</button><button class="primary" type="submit" id="translate-button" disabled><span>翻译文本</span> <b aria-hidden="true">→</b></button></div>
+        </div>
+      </form>
+      <div class="examples">
+        <h2>从例句开始</h2>
+        <div class="example-grid">
+          <button class="example" type="button" data-language="en" data-text="您好，想确认一下明天会议的时间。"><span>日常交流<small>英 语</small></span><p>您好，想确认一下明天会议的时间。</p><b aria-hidden="true">↗</b></button>
+          <button class="example" type="button" data-language="ja" data-text="请问，这趟列车到京都站吗？"><span>旅行问路<small>日 语</small></span><p>请问，这趟列车到京都站吗？</p><b aria-hidden="true">↗</b></button>
+          <button class="example" type="button" data-language="fr" data-text="服务端通过套接字处理多个客户端的并发请求。"><span>技术文档<small>法 语</small></span><p>服务端通过套接字处理多个客户端的并发请求。</p><b aria-hidden="true">↗</b></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="dictionary-view" data-page="dictionary" class="page" hidden aria-labelledby="dictionary-title">
+      <header class="page-heading"><div><h1 id="dictionary-title">词典查询</h1><p>查询日常词语、短语和计算机术语。</p></div><span class="model count-tag"><span aria-hidden="true">▤</span><span id="dictionary-count">本地词库</span></span></header>
+      <form class="dictionary-card" id="lookup-form">
+        <div class="direction-options" aria-label="词典方向">
+          <label><input type="radio" name="direction" value="en-zh" checked><span>英汉</span></label>
+          <label><input type="radio" name="direction" value="zh-en"><span>汉英</span></label>
+          <label><input type="radio" name="direction" value="zh-zh"><span>汉汉</span></label>
+          <label><input type="radio" name="direction" value="en-en"><span>英英</span></label>
+        </div>
+        <div class="search-row">
+          <div class="search-field"><span class="icon icon-search" aria-hidden="true"></span><input id="term" aria-label="词语或短语" maxlength="120" placeholder="输入词语或短语…" autocomplete="off" spellcheck="false"></div>
+          <div class="select-wrap search-mode"><select id="lookup-mode" aria-label="查询方式"><option value="exact">精确查询</option><option value="prefix">前缀联想</option></select></div>
+          <button class="primary" type="submit" id="lookup-button">查询 <b aria-hidden="true">→</b></button>
+        </div>
+        <div id="quick-terms" class="quick-terms" aria-label="常用词条"></div>
+      </form>
+      <div id="dictionary-results" class="list-panel" aria-live="polite"><div class="empty-state"><span class="icon icon-search" aria-hidden="true"></span><p>输入词条开始查询</p></div></div>
+    </section>
+
+    <section id="history-view" data-page="history" class="page" hidden aria-labelledby="history-title">
+      <header class="page-heading"><div><h1 id="history-title">查询历史</h1><p>此浏览器最近 100 次精确查词。</p></div><button type="button" class="secondary" id="export" disabled><span aria-hidden="true">↓</span> 导出 TSV</button></header>
+      <div id="history-list" class="list-panel" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><span>词舟 LINGO</span></footer>
+
+  <dialog id="setup-dialog" aria-labelledby="setup-title">
+    <div class="dialog-head"><span class="dialog-mark" aria-hidden="true">✦</span><form method="dialog"><button type="submit" class="icon-button" aria-label="关闭设置">×</button></form></div>
+    <h2 id="setup-title">DeepSeek 配置</h2>
+    <p id="setup-description">在项目目录运行当前部署方式对应的命令，在隐藏提示符中粘贴 DeepSeek API Key。</p>
+    <pre id="setup-command"># Docker Compose
+docker compose exec lingo bash run-platform ai-setup
+
+# Linux / WSL
+bash run-platform ai-setup</pre>
+    <div class="dialog-actions"><button type="button" class="secondary" id="copy-setup">复制命令</button><button type="button" class="primary" id="check-config">检查配置</button></div>
+  </dialog>
+</body>
+</html>

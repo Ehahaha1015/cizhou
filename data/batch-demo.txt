@@ -1,0 +1,4 @@
+socket
+thread
+process
+word-that-is-not-in-the-dictionary

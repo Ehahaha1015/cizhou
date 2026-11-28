@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd -- "$(dirname -- "$0")"
+umask 077
+state=$PWD/.state
+port=17633
+if [[ -n ${LINGO_PORT:-} ]]; then port=$LINGO_PORT; fi
+mkdir -p -- "$state"
+
+case "${1:-}" in
+    serve)
+        if [[ -z ${LINGO_SERVER_BINARY:-} ]]; then make -s all; fi
+        export LINGO_DEEPSEEK_KEY_FILE="$state/deepseek.key"
+        exec "${LINGO_SERVER_BINARY:-./build/lingoserver}" "$port" "$state/lingo.db" "$PWD/data/dictionary.tsv" \
+            "$state/admin.conf" "$PWD/data/open-lexicon.tsv"
+        ;;
+    setup)
+        python3 ./setup_admin.py "$state/admin.conf"
+        ;;
+    ai-setup)
+        python3 ./setup_deepseek.py "$state/deepseek.key"
+        ;;
+    web)
+        exec python3 ./web_gateway.py "${LINGO_WEB_PORT:-8765}" "$port"
+        ;;
+    client)
+        shift
+        exec bash ./client.sh "$port" "$state" "$@"
+        ;;
+    *)
+        printf '%s\n' '用法：bash run-platform {setup|ai-setup|serve|client|web}' >&2
+        exit 2
+        ;;
+esac

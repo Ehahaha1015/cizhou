@@ -1,0 +1,26 @@
+name: cizhou
+services:
+  lingo:
+    build:
+      context: .
+      args:
+        BASE_IMAGE: "${LINGO_BASE_IMAGE:-ubuntu:24.04}"
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 65s
+    ports:
+      - "127.0.0.1:${LINGO_WEB_PORT:-8765}:${LINGO_WEB_PORT:-8765}"
+    environment:
+      LINGO_WEB_PORT: "${LINGO_WEB_PORT:-8765}"
+      LINGO_DEEPSEEK_MODEL: "${LINGO_DEEPSEEK_MODEL:-}"
+    volumes:
+      - lingo-state:/app/.state
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import os, urllib.request; urllib.request.urlopen('http://127.0.0.1:' + os.environ['LINGO_WEB_PORT'] + '/api/status', timeout=2).close()"]
+      start_period: 30s
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+volumes:
+  lingo-state:

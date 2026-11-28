@@ -1,0 +1,7 @@
+.state/
+build/
+__pycache__/
+.env
+.env.*
+!.env.example
+output/playwright/
