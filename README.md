@@ -152,7 +152,7 @@ bash run-platform serve
 
 | 现象 | 处理方式 |
 | --- | --- |
-| Docker 拉取 `ubuntu:24.04` 失败 | 可在本地 `.env` 中设置 `LINGO_BASE_IMAGE=public.ecr.aws/docker/library/ubuntu:24.04`，再构建 |
+| Docker 无法从 Amazon ECR Public 拉取 Ubuntu 24.04 | 可在本地 `.env` 中设置 `LINGO_BASE_IMAGE=ubuntu:24.04`，从 Docker Hub 构建 |
 | 网页打不开或显示服务未连接 | 使用 `docker compose ps` 和 `docker compose logs lingo` 确认服务已启动，按实际设置的端口访问 |
 | DeepSeek 显示待配置 | 执行 `ai-setup`，然后在网页的 DeepSeek 对话框内点击「检查配置」 |
 | Key 已检测到，翻译仍报错 | 根据界面提示检查 DeepSeek 账户余额、模型、网络或请求频率 |

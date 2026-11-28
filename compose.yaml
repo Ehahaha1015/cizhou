@@ -4,7 +4,7 @@ services:
     build:
       context: .
       args:
-        BASE_IMAGE: "${LINGO_BASE_IMAGE:-ubuntu:24.04}"
+        BASE_IMAGE: "${LINGO_BASE_IMAGE:-public.ecr.aws/docker/library/ubuntu:24.04}"
     init: true
     restart: unless-stopped
     stop_grace_period: 65s

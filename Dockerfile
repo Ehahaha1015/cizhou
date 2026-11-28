@@ -1,4 +1,4 @@
-ARG BASE_IMAGE=ubuntu:24.04
+ARG BASE_IMAGE=public.ecr.aws/docker/library/ubuntu:24.04
 FROM ${BASE_IMAGE} AS build
 RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential libsqlite3-dev libssl-dev libcurl4-openssl-dev libjson-c-dev python3 \
