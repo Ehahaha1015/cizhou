@@ -2,9 +2,19 @@
 
 词舟是一个可在本机运行的翻译与词典工作台。它内置 **223,526 条词典记录**，支持多语言文本翻译、PDF 与 Word 正文提取、扫描页 OCR，以及可导出的查词历史。离线查词可直接使用，联网翻译需要配置 DeepSeek API Key。
 
-[Docker 快速启动](#docker-快速启动) · [界面与操作](#界面与操作) · [命令行](#命令行) · [架构](#架构) · [本地开发](#本地开发)
+[Windows 双击启动](#windows-双击启动) · [Docker 快速启动](#docker-快速启动) · [界面与操作](#界面与操作) · [命令行](#命令行) · [架构](#架构) · [本地开发](#本地开发)
 
 ![词舟文本翻译工作台，原文和译文分栏显示，底部有可点击的例句](docs/screenshots/workbench.png)
+
+## Windows 双击启动
+
+1. 克隆本仓库，或在 GitHub 的 **Code → Download ZIP** 下载并解压整个项目。
+2. 安装 [Docker Desktop](https://docs.docker.com/desktop/setup/install/windows-install/) 并完成首次设置，使用 Linux 容器模式。已有在本机运行的词舟服务时，可以直接打开。
+3. 双击仓库根目录的 [Start-Cizhou.cmd](Start-Cizhou.cmd)。启动器会在服务可用时自动打开默认浏览器，默认地址为 [http://127.0.0.1:8765](http://127.0.0.1:8765)。
+
+已运行的词舟会直接打开。服务尚未运行时，启动器会尝试启动 Docker Desktop，并等待词舟通过健康检查。首次构建需要下载依赖，请等启动窗口完成。以后会复用已有镜像和本地数据。
+
+可以右键点击 `Start-Cizhou.cmd`，选择「显示更多选项 → 发送到 → 桌面快捷方式」，再将快捷方式改名为「启动词舟」。如果在 `.env` 中设置了 `LINGO_WEB_PORT`，启动器会打开对应的端口。Docker 启动的服务会在关闭浏览器后继续运行，可在项目目录执行 `docker compose down` 停止。
 
 ## Docker 快速启动
 
