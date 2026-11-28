@@ -2,19 +2,35 @@
 
 词舟是一个可在本机运行的翻译与词典工作台。它内置 **223,526 条词典记录**，支持多语言文本翻译、PDF 与 Word 正文提取、扫描页 OCR，以及可导出的查词历史。离线查词可直接使用，联网翻译需要配置 DeepSeek API Key。
 
-[Windows 双击启动](#windows-双击启动) · [Docker 快速启动](#docker-快速启动) · [界面与操作](#界面与操作) · [命令行](#命令行) · [架构](#架构) · [本地开发](#本地开发)
+[Windows 桌面版](#windows-桌面版) · [Windows 双击启动](#windows-双击启动) · [Docker 快速启动](#docker-快速启动) · [界面与操作](#界面与操作) · [命令行](#命令行) · [架构](#架构) · [本地开发](#本地开发)
 
-![词舟文本翻译工作台，原文和译文分栏显示，底部有可点击的例句](docs/screenshots/workbench.png)
+**[下载 Windows x64 桌面版（Cizhou.exe）](https://github.com/Ehahaha1015/cizhou/releases/latest/download/Cizhou.exe)** · [发布记录](https://github.com/Ehahaha1015/cizhou/releases/latest) · [SHA-256 校验文件](https://github.com/Ehahaha1015/cizhou/releases/latest/download/Cizhou.exe.sha256)
+
+## Windows 桌面版
+
+下载并双击 `Cizhou.exe`，即可在独立窗口使用文本与文档翻译、离线词典、查询历史和 TSV 导出。程序适用于 Windows x64，需要 .NET Framework 4.8 或更高版本及 [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/#download-section)。发布文件为未签名构建，可用 `Get-FileHash .\Cizhou.exe -Algorithm SHA256` 对照校验文件核对下载内容。
+
+![词舟 Windows 桌面窗口中的词典查询](docs/screenshots/desktop.png)
+
+桌面版会复用正在运行的本地词舟服务。服务未运行时，程序会使用内置后端通过 [Docker Desktop](https://docs.docker.com/desktop/setup/install/windows-install/) 自动启动服务。首次使用 Docker Desktop 时请完成初始化并使用 Linux 容器模式。首次构建需要联网，后续启动会复用镜像和数据卷。默认连接端口为 `8765`，可通过 Windows 的 `LINGO_WEB_PORT` 环境变量指定。桌面工作台拥有自己的会话，查询历史会随桌面会话保存。
+
+使用 Docker 时，可打开「应用 → 打开后端目录」，在该目录的终端执行 `docker compose exec lingo bash run-platform ai-setup` 配置 DeepSeek。随后回到工作台检查配置。更新桌面版时，关闭旧窗口，再打开从 Releases 下载的新 EXE。应用仍会使用原有的本地会话和 Docker 数据卷。
+
+### 从源码生成 EXE
+
+在 64 位 Windows 上，从项目根目录运行以下命令。构建脚本使用系统的 .NET Framework C# 编译器，并下载和校验所需的 WebView2 SDK。
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\desktop\publish-windows.ps1
+```
+
+生成的单文件程序位于 `build\desktop\Cizhou.exe`，包含桌面窗口所需的 WebView2 组件和后端构建文件。
 
 ## Windows 双击启动
 
-1. 克隆本仓库，或在 GitHub 的 **Code → Download ZIP** 下载并解压整个项目。
-2. 安装 [Docker Desktop](https://docs.docker.com/desktop/setup/install/windows-install/) 并完成首次设置，使用 Linux 容器模式。已有在本机运行的词舟服务时，可以直接打开。
-3. 双击仓库根目录的 [Start-Cizhou.cmd](Start-Cizhou.cmd)。启动器会在服务可用时自动打开默认浏览器，默认地址为 [http://127.0.0.1:8765](http://127.0.0.1:8765)。
+克隆本仓库或解压源码 ZIP 后，双击根目录的 [Start-Cizhou.cmd](Start-Cizhou.cmd)。如果目录中有从 Releases 下载的 `Cizhou.exe`，或已有本地编译的 `build\desktop\Cizhou.exe`，启动器会打开桌面窗口，并沿用项目目录的 `.env`。缺少 EXE 时，启动器会打开浏览器。可运行 `.\Start-Cizhou.cmd --web` 直接进入网页版，默认地址为 [http://127.0.0.1:8765](http://127.0.0.1:8765)。
 
-已运行的词舟会直接打开。服务尚未运行时，启动器会尝试启动 Docker Desktop，并等待词舟通过健康检查。首次构建需要下载依赖，请等启动窗口完成。以后会复用已有镜像和本地数据。
-
-可以右键点击 `Start-Cizhou.cmd`，选择「显示更多选项 → 发送到 → 桌面快捷方式」，再将快捷方式改名为「启动词舟」。如果在 `.env` 中设置了 `LINGO_WEB_PORT`，启动器会打开对应的端口。Docker 启动的服务会在关闭浏览器后继续运行，可在项目目录执行 `docker compose down` 停止。
+可以右键点击 `Start-Cizhou.cmd`，选择「显示更多选项 → 发送到 → 桌面快捷方式」，再将快捷方式改名为「启动词舟」。Docker 启动的服务会在关闭窗口后继续运行，可在项目目录执行 `docker compose down` 停止。
 
 ## Docker 快速启动
 
@@ -54,6 +70,8 @@ docker compose exec lingo bash run-platform ai-setup
 ## 界面与操作
 
 ### 文本与文档翻译
+
+![词舟文本翻译工作台，原文和译文分栏显示，底部有可点击的例句](docs/screenshots/workbench.png)
 
 输入或粘贴原文，选择目标语言，点击「翻译文本」或按 `Ctrl+Enter`。结果可复制或下载为 TXT。目标语支持下拉列表和自定义名称，例如「粤语」或「巴西葡萄牙语」。
 
@@ -121,6 +139,7 @@ docker compose exec lingo bash run-platform client
 
 ```mermaid
 flowchart LR
+    desktop["Windows 桌面窗口"] -->|"WebView2 · 本机 HTTP"| gateway["Python Web 网关"]
     browser["浏览器"] -->|"HTTP / JSON"| gateway["Python Web 网关"]
     shell["Bash 客户端"] -->|"本机 TCP"| server["C17 词典服务"]
     gateway -->|"本机 TCP · UTF-8 文本帧"| server
@@ -132,6 +151,7 @@ flowchart LR
 | 位置 | 职责 |
 | --- | --- |
 | [web/](web/) | 原生 HTML、CSS 和 JavaScript 工作台 |
+| [desktop/](desktop/) | Windows 桌面窗口、后端启动和 EXE 发布配置 |
 | [web_gateway.py](web_gateway.py) | 静态页面和 HTTP API，转发词典与翻译请求 |
 | [documents.py](documents.py) | 文档提取、OCR、源语言识别与 Word 导出 |
 | [src/](src/) | POSIX Socket、pthread 并发服务、SQLite 数据层和 DeepSeek 客户端 |

@@ -1,5 +1,20 @@
-﻿$ErrorActionPreference = 'Stop'
-Set-Location -LiteralPath $PSScriptRoot
+﻿param([switch]$NoBrowser)
+
+$ErrorActionPreference = 'Stop'
+
+if ($NoBrowser) {
+    [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
+}
+
+function Complete-CizhouStartup {
+    param([string]$Address)
+
+    if ($NoBrowser) {
+        Write-Output "CIZHOU_READY $Address"
+    } else {
+        Start-Process $Address
+    }
+}
 
 function Test-CizhouReady {
     param([string]$Address)
@@ -24,6 +39,11 @@ function Get-DockerEngine {
 }
 
 try {
+    if ($NoBrowser -and $env:CIZHOU_PROJECT_DIR) {
+        Set-Location -LiteralPath $env:CIZHOU_PROJECT_DIR
+    } else {
+        Set-Location -LiteralPath $PSScriptRoot
+    }
     $docker = Get-Command docker.exe -CommandType Application -ErrorAction SilentlyContinue
     $port = 8765
     if ($docker) {
@@ -41,7 +61,7 @@ try {
     }
     $address = "http://127.0.0.1:$port"
     if (Test-CizhouReady $address) {
-        Start-Process $address
+        Complete-CizhouStartup $address
         exit 0
     }
     if (-not $docker) {
@@ -82,7 +102,7 @@ try {
     if (-not (Test-CizhouReady $address)) {
         throw "服务暂未就绪，请检查 $address 的端口和 Docker 日志。"
     }
-    Start-Process $address
+    Complete-CizhouStartup $address
 } catch {
     Write-Host $_.Exception.Message -ForegroundColor Red
     exit 1
